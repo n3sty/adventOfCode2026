@@ -1,11 +1,11 @@
-package main.java.aoc.day2;
+package day2;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Map.Entry;
 
 public class RearrangeProgram {
     private Map<Character, Integer> count = new HashMap<Character, Integer>();
+    private final String ORDER = "rvbgyo";
 
     public void countOccurences(String program) {
         for (char ch : program.toCharArray()) {
@@ -18,13 +18,18 @@ public class RearrangeProgram {
     }
 
     public String generateOptimalProgram() {
-        String res = "";
-        for (Entry<Character, Integer> ct : count.entrySet()) {
-            for (int i = 0; i < ct.getValue(); i++) {
-                res.concat(ct.getKey().toString());
+        StringBuilder res = new StringBuilder();
+
+        for (char c : ORDER.toCharArray()) {
+            if (!count.containsKey(c)) {
+                continue;
+            }
+            for (int i = 0; i < count.get(c); i++) {
+                res.append(c);
             }
         }
-        return res;
+
+        return res.toString();
     }
 
     public Map<Character, Integer> getCount() {

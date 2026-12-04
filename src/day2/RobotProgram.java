@@ -1,27 +1,27 @@
-package main.java.aoc.day2;
+package day2;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
 public class RobotProgram {
-    static String program;
     static int distance = 0;
     static char current = 'r';
 
     public static void setUp() {
-        readProgram();
         distance = 0;
         current = 'r';
     }
 
-    static void readProgram() {
-        try {
-            program = Files.readString(Paths.get("/home/jsi/dev/adventOfCode2026/src/main/java/aoc/day2/input.txt"))
-                    .trim();
-        } catch (Exception e) {
-            System.out.println("Something went wrong reading the file");
+    static String getProgram() throws IOException {
+        String program = null;
+        program = Files.readString(Paths.get("src/day2/input.txt"));
+
+        if (program == null) {
+            throw new IOException("Unable to read program");
         }
+
+        return program;
     }
 
     static String getRoad(char current) {
@@ -30,8 +30,8 @@ public class RobotProgram {
         return road.substring(i + 1);
     }
 
-    static void executeProgram() {
-        executeProgram(program);
+    static void executeProgram() throws IOException {
+        executeProgram(getProgram());
     }
 
     static void executeProgram(String p) {
@@ -42,18 +42,14 @@ public class RobotProgram {
         }
     }
 
-    static void executeOptimalProgram() {
+    static void executeOptimalProgram() throws IOException {
         RearrangeProgram rp = new RearrangeProgram();
-        rp.countOccurences(program);
 
-        System.out.println(rp.getCount());
-
-        String optProgram = rp.generateOptimalProgram();
-
-        System.out.println(optProgram);
+        rp.countOccurences(getProgram());
+        executeProgram(rp.generateOptimalProgram());
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         setUp();
 
         executeProgram();

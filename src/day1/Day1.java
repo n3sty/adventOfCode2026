@@ -1,4 +1,4 @@
-package main.java.aoc.day1;
+package day1;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
