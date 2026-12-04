@@ -46,31 +46,28 @@ public class FoggyForest {
         return forest;
     }
 
-    public static boolean checkSquare(int y, int x, int dist) {
-        if (x + dist >= mapSize || y + dist >= mapSize) return false;
-        if (map.get(y + dist)[x] == '#' && map.get(y + dist)[x + dist] == '#') {
-            return true;
-        } else {
-            return false;
-        }
+    static boolean isTree(int y, int x) {
+        return y >= 0 && y < mapSize && x >= 0 && x < mapSize && map.get(y)[x] == '#';
     }
 
     public static void main(String[] args) {
-        int squareCount = 0;
+        long squareCount = 0;
         map = readForest();
         mapSize = map.size();
 
-        for (int row = 0; row < mapSize; row++) {
-            for (int el = 0; el < mapSize; el++) {
-                if (map.get(row)[el] == '#') {
-                    for (int next = el + 1; next < mapSize; next++) {
-                        if (!(map.get(row)[next] == '#')) continue;
-                        else {
-                            int dist = next - el;
-                            boolean square = checkSquare(row, el, dist);
-                            squareCount = checkSquare(row, el, dist) ? squareCount + 1 : squareCount;
-                            if (square) System.out.println(String.format("square: (%s, %s), (%s, %s)", el, row, el + dist, row + dist));
-                        }
+        for (int y = 0; y < mapSize; y++) {
+            for (int x = 0; x < mapSize; x++) {
+                if (!isTree(y, x))
+                    continue;
+
+                // edge vector (dx, dy) from A=(x, y) to B(x + dx, y + dy)
+                for (int dx = 1; x + dx < mapSize; dx++) {
+                    for (int dy = 0; y + dy < mapSize; dy++) {
+                        if (!isTree(y + dy, x + dx))
+                            continue;
+                        if (isTree(y + dx, x - dy) && isTree(y + dy + dx, x + dx - dy)) {
+                            squareCount++;
+                        } 
                     }
                 }
             }
